@@ -198,7 +198,7 @@ func (r *Registry[T, I]) InvalidateIds() error
 func (r *Registry[T, I]) Iterate() iter.Seq2[string, T]
 ```
 
-Creates a snapshot of the registry.
+Iterate creates a snapshot of the registry and returns an iterator for it.
 
 <a name="Registry[T, I].Register"></a>
 ### func \(\*Registry\[T, I\]\) [Register](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/resources/registry.go#L133>)

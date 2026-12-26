@@ -84,7 +84,7 @@ If it finds a cycle, returns ErrGraphHasCycle. It still returns the ordering tha
 It returns an ordering, which maps the current index of the header to the new index of the header. There is an ApplyOrdering utility function in core/slices that reorders and array using it.
 
 <a name="ParseDependencies"></a>
-## func [ParseDependencies](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/systems/modding/header.go#L81>)
+## func [ParseDependencies](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/systems/modding/header.go#L82>)
 
 ```go
 func ParseDependencies(dst map[string]semver.Constraints, src map[string]string) error
@@ -96,10 +96,10 @@ ParseDependencies converts the raw constraints per module into semver constraint
 map[ModuleId]ConstraintString -> map[ModuleId]Constraint
 ```
 
-It also validates the ModuleIds to make sure they are valid Names.
+It also validates the ModuleIds to make sure they are valid Names. If src is nil, no error is returned.
 
 <a name="ParseJsonHeader"></a>
-## func [ParseJsonHeader](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/systems/modding/header.go#L140>)
+## func [ParseJsonHeader](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/systems/modding/header.go#L141>)
 
 ```go
 func ParseJsonHeader(data_json []byte, out *GuestModuleHeader) error
@@ -108,7 +108,7 @@ func ParseJsonHeader(data_json []byte, out *GuestModuleHeader) error
 ParseJsonHeader just a shorthand for ParseJsonHeaderExtra without any extra data.
 
 <a name="ParseJsonHeaderExtra"></a>
-## func [ParseJsonHeaderExtra](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/systems/modding/header.go#L106>)
+## func [ParseJsonHeaderExtra](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/systems/modding/header.go#L107>)
 
 ```go
 func ParseJsonHeaderExtra[T any](data_json []byte, out *GuestModuleHeader, out_extra *T) error

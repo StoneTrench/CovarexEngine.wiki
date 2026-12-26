@@ -15,7 +15,7 @@ import "github.com/StoneTrench/CovarexEngine/engine/core/math/vector"
   - [func InitMat4x4RotX\[T math.Number\]\(theta T\) Mat4x4\[T\]](<#InitMat4x4RotX>)
   - [func InitMat4x4RotY\[T math.Number\]\(theta T\) Mat4x4\[T\]](<#InitMat4x4RotY>)
   - [func InitMat4x4RotZ\[T math.Number\]\(theta T\) Mat4x4\[T\]](<#InitMat4x4RotZ>)
-  - [func InitMat4x4Translation\[T math.Number\]\(x, y, z T\) Mat4x4\[T\]](<#InitMat4x4Translation>)
+  - [func InitMat4x4Translation\[T math.Number\]\(p Vec3\[T\]\) Mat4x4\[T\]](<#InitMat4x4Translation>)
   - [func \(a Mat4x4\[T\]\) Add\(b Mat4x4\[T\]\) Mat4x4\[T\]](<#Mat4x4[T].Add>)
   - [func \(a Mat4x4\[T\]\) Divscale\(s T\) Mat4x4\[T\]](<#Mat4x4[T].Divscale>)
   - [func \(a Mat4x4\[T\]\) Get\(row, col int\) T](<#Mat4x4[T].Get>)
@@ -23,9 +23,11 @@ import "github.com/StoneTrench/CovarexEngine/engine/core/math/vector"
   - [func \(a Mat4x4\[T\]\) Mul\(b Mat4x4\[T\]\) Mat4x4\[T\]](<#Mat4x4[T].Mul>)
   - [func \(a Mat4x4\[T\]\) MulVec3\(v Vec3\[T\]\) Vec3\[T\]](<#Mat4x4[T].MulVec3>)
   - [func \(a Mat4x4\[T\]\) Scale\(s T\) Mat4x4\[T\]](<#Mat4x4[T].Scale>)
+  - [func \(a Mat4x4\[T\]\) String\(\) string](<#Mat4x4[T].String>)
   - [func \(a Mat4x4\[T\]\) ToArray\(\) \[16\]T](<#Mat4x4[T].ToArray>)
   - [func \(a Mat4x4\[T\]\) ToSlice\(\) \[\]T](<#Mat4x4[T].ToSlice>)
   - [func \(a Mat4x4\[T\]\) Transpose\(\) Mat4x4\[T\]](<#Mat4x4[T].Transpose>)
+  - [func \(a Mat4x4\[T\]\) Unpack\(\) \(m11, m12, m13, m14, m21, m22, m23, m24, m31, m32, m33, m34, m41, m42, m43, m44 T\)](<#Mat4x4[T].Unpack>)
   - [func \(a \*Mat4x4\[T\]\) Write\(row, col int, value T\)](<#Mat4x4[T].Write>)
 - [type Quat](<#Quat>)
   - [func CastQuat\[B, A math.Number\]\(a Quat\[A\]\) Quat\[B\]](<#CastQuat>)
@@ -59,6 +61,7 @@ import "github.com/StoneTrench/CovarexEngine/engine/core/math/vector"
   - [func \(q Quat\[T\]\) SetX\(x T\) Quat\[T\]](<#Quat[T].SetX>)
   - [func \(q Quat\[T\]\) SetY\(y T\) Quat\[T\]](<#Quat[T].SetY>)
   - [func \(q Quat\[T\]\) SetZ\(z T\) Quat\[T\]](<#Quat[T].SetZ>)
+  - [func \(v Quat\[T\]\) String\(\) string](<#Quat[T].String>)
   - [func \(q Quat\[T\]\) Sub\(other Quat\[T\]\) Quat\[T\]](<#Quat[T].Sub>)
   - [func \(q Quat\[T\]\) Sum\(\) T](<#Quat[T].Sum>)
   - [func \(q Quat\[T\]\) ToArray\(\) \[4\]T](<#Quat[T].ToArray>)
@@ -93,6 +96,7 @@ import "github.com/StoneTrench/CovarexEngine/engine/core/math/vector"
   - [func \(v Vec2\[T\]\) Set\(x, y T\) Vec2\[T\]](<#Vec2[T].Set>)
   - [func \(v Vec2\[T\]\) SetX\(x T\) Vec2\[T\]](<#Vec2[T].SetX>)
   - [func \(v Vec2\[T\]\) SetY\(y T\) Vec2\[T\]](<#Vec2[T].SetY>)
+  - [func \(v Vec2\[T\]\) String\(\) string](<#Vec2[T].String>)
   - [func \(v Vec2\[T\]\) Sub\(other Vec2\[T\]\) Vec2\[T\]](<#Vec2[T].Sub>)
   - [func \(v Vec2\[T\]\) Sum\(\) T](<#Vec2[T].Sum>)
   - [func \(v Vec2\[T\]\) ToArray\(\) \[2\]T](<#Vec2[T].ToArray>)
@@ -127,6 +131,7 @@ import "github.com/StoneTrench/CovarexEngine/engine/core/math/vector"
   - [func \(v Vec3\[T\]\) SetX\(x T\) Vec3\[T\]](<#Vec3[T].SetX>)
   - [func \(v Vec3\[T\]\) SetY\(y T\) Vec3\[T\]](<#Vec3[T].SetY>)
   - [func \(v Vec3\[T\]\) SetZ\(z T\) Vec3\[T\]](<#Vec3[T].SetZ>)
+  - [func \(v Vec3\[T\]\) String\(\) string](<#Vec3[T].String>)
   - [func \(v Vec3\[T\]\) Sub\(other Vec3\[T\]\) Vec3\[T\]](<#Vec3[T].Sub>)
   - [func \(v Vec3\[T\]\) Sum\(\) T](<#Vec3[T].Sum>)
   - [func \(v Vec3\[T\]\) ToArray\(\) \[3\]T](<#Vec3[T].ToArray>)
@@ -135,7 +140,7 @@ import "github.com/StoneTrench/CovarexEngine/engine/core/math/vector"
 
 
 <a name="Mat4x4"></a>
-## type [Mat4x4](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/matrix4x4.go#L9>)
+## type [Mat4x4](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/matrix4x4.go#L10>)
 
 
 
@@ -144,7 +149,7 @@ type Mat4x4[T math.Number] [16]T
 ```
 
 <a name="CastMat4x4"></a>
-### func [CastMat4x4](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/matrix4x4.go#L93>)
+### func [CastMat4x4](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/matrix4x4.go#L94>)
 
 ```go
 func CastMat4x4[B, A math.Number](v Mat4x4[A]) Mat4x4[B]
@@ -153,7 +158,7 @@ func CastMat4x4[B, A math.Number](v Mat4x4[A]) Mat4x4[B]
 
 
 <a name="InitMat4x4Diagonal"></a>
-### func [InitMat4x4Diagonal](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/matrix4x4.go#L11>)
+### func [InitMat4x4Diagonal](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/matrix4x4.go#L12>)
 
 ```go
 func InitMat4x4Diagonal[T math.Number](x, y, z, w T) Mat4x4[T]
@@ -162,7 +167,7 @@ func InitMat4x4Diagonal[T math.Number](x, y, z, w T) Mat4x4[T]
 
 
 <a name="InitMat4x4Identity"></a>
-### func [InitMat4x4Identity](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/matrix4x4.go#L19>)
+### func [InitMat4x4Identity](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/matrix4x4.go#L20>)
 
 ```go
 func InitMat4x4Identity[T math.Number]() Mat4x4[T]
@@ -171,7 +176,7 @@ func InitMat4x4Identity[T math.Number]() Mat4x4[T]
 
 
 <a name="InitMat4x4LookAt"></a>
-### func [InitMat4x4LookAt](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/matrix4x4.go#L81>)
+### func [InitMat4x4LookAt](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/matrix4x4.go#L82>)
 
 ```go
 func InitMat4x4LookAt[T math.Number](eye, center, up Vec3[T]) Mat4x4[T]
@@ -180,7 +185,7 @@ func InitMat4x4LookAt[T math.Number](eye, center, up Vec3[T]) Mat4x4[T]
 
 
 <a name="InitMat4x4Perspective"></a>
-### func [InitMat4x4Perspective](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/matrix4x4.go#L63>)
+### func [InitMat4x4Perspective](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/matrix4x4.go#L64>)
 
 ```go
 func InitMat4x4Perspective[T math.Number](fovy, width, height, near, far float64) Mat4x4[T]
@@ -189,7 +194,7 @@ func InitMat4x4Perspective[T math.Number](fovy, width, height, near, far float64
 
 
 <a name="InitMat4x4RotX"></a>
-### func [InitMat4x4RotX](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/matrix4x4.go#L30>)
+### func [InitMat4x4RotX](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/matrix4x4.go#L31>)
 
 ```go
 func InitMat4x4RotX[T math.Number](theta T) Mat4x4[T]
@@ -198,7 +203,7 @@ func InitMat4x4RotX[T math.Number](theta T) Mat4x4[T]
 
 
 <a name="InitMat4x4RotY"></a>
-### func [InitMat4x4RotY](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/matrix4x4.go#L41>)
+### func [InitMat4x4RotY](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/matrix4x4.go#L42>)
 
 ```go
 func InitMat4x4RotY[T math.Number](theta T) Mat4x4[T]
@@ -207,7 +212,7 @@ func InitMat4x4RotY[T math.Number](theta T) Mat4x4[T]
 
 
 <a name="InitMat4x4RotZ"></a>
-### func [InitMat4x4RotZ](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/matrix4x4.go#L52>)
+### func [InitMat4x4RotZ](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/matrix4x4.go#L53>)
 
 ```go
 func InitMat4x4RotZ[T math.Number](theta T) Mat4x4[T]
@@ -216,16 +221,16 @@ func InitMat4x4RotZ[T math.Number](theta T) Mat4x4[T]
 
 
 <a name="InitMat4x4Translation"></a>
-### func [InitMat4x4Translation](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/matrix4x4.go#L22>)
+### func [InitMat4x4Translation](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/matrix4x4.go#L23>)
 
 ```go
-func InitMat4x4Translation[T math.Number](x, y, z T) Mat4x4[T]
+func InitMat4x4Translation[T math.Number](p Vec3[T]) Mat4x4[T]
 ```
 
 
 
 <a name="Mat4x4[T].Add"></a>
-### func \(Mat4x4\[T\]\) [Add](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/matrix4x4.go#L154>)
+### func \(Mat4x4\[T\]\) [Add](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/matrix4x4.go#L155>)
 
 ```go
 func (a Mat4x4[T]) Add(b Mat4x4[T]) Mat4x4[T]
@@ -234,7 +239,7 @@ func (a Mat4x4[T]) Add(b Mat4x4[T]) Mat4x4[T]
 
 
 <a name="Mat4x4[T].Divscale"></a>
-### func \(Mat4x4\[T\]\) [Divscale](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/matrix4x4.go#L126>)
+### func \(Mat4x4\[T\]\) [Divscale](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/matrix4x4.go#L127>)
 
 ```go
 func (a Mat4x4[T]) Divscale(s T) Mat4x4[T]
@@ -243,7 +248,7 @@ func (a Mat4x4[T]) Divscale(s T) Mat4x4[T]
 
 
 <a name="Mat4x4[T].Get"></a>
-### func \(Mat4x4\[T\]\) [Get](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/matrix4x4.go#L105>)
+### func \(Mat4x4\[T\]\) [Get](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/matrix4x4.go#L106>)
 
 ```go
 func (a Mat4x4[T]) Get(row, col int) T
@@ -252,7 +257,7 @@ func (a Mat4x4[T]) Get(row, col int) T
 
 
 <a name="Mat4x4[T].HTMInverse"></a>
-### func \(Mat4x4\[T\]\) [HTMInverse](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/matrix4x4.go#L174>)
+### func \(Mat4x4\[T\]\) [HTMInverse](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/matrix4x4.go#L175>)
 
 ```go
 func (a Mat4x4[T]) HTMInverse() Mat4x4[T]
@@ -261,7 +266,7 @@ func (a Mat4x4[T]) HTMInverse() Mat4x4[T]
 
 
 <a name="Mat4x4[T].Mul"></a>
-### func \(Mat4x4\[T\]\) [Mul](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/matrix4x4.go#L137>)
+### func \(Mat4x4\[T\]\) [Mul](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/matrix4x4.go#L138>)
 
 ```go
 func (a Mat4x4[T]) Mul(b Mat4x4[T]) Mat4x4[T]
@@ -270,7 +275,7 @@ func (a Mat4x4[T]) Mul(b Mat4x4[T]) Mat4x4[T]
 
 
 <a name="Mat4x4[T].MulVec3"></a>
-### func \(Mat4x4\[T\]\) [MulVec3](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/matrix4x4.go#L195>)
+### func \(Mat4x4\[T\]\) [MulVec3](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/matrix4x4.go#L196>)
 
 ```go
 func (a Mat4x4[T]) MulVec3(v Vec3[T]) Vec3[T]
@@ -279,7 +284,7 @@ func (a Mat4x4[T]) MulVec3(v Vec3[T]) Vec3[T]
 
 
 <a name="Mat4x4[T].Scale"></a>
-### func \(Mat4x4\[T\]\) [Scale](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/matrix4x4.go#L116>)
+### func \(Mat4x4\[T\]\) [Scale](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/matrix4x4.go#L117>)
 
 ```go
 func (a Mat4x4[T]) Scale(s T) Mat4x4[T]
@@ -287,8 +292,17 @@ func (a Mat4x4[T]) Scale(s T) Mat4x4[T]
 
 
 
+<a name="Mat4x4[T].String"></a>
+### func \(Mat4x4\[T\]\) [String](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/matrix4x4.go#L216>)
+
+```go
+func (a Mat4x4[T]) String() string
+```
+
+
+
 <a name="Mat4x4[T].ToArray"></a>
-### func \(Mat4x4\[T\]\) [ToArray](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/matrix4x4.go#L109>)
+### func \(Mat4x4\[T\]\) [ToArray](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/matrix4x4.go#L110>)
 
 ```go
 func (a Mat4x4[T]) ToArray() [16]T
@@ -297,7 +311,7 @@ func (a Mat4x4[T]) ToArray() [16]T
 
 
 <a name="Mat4x4[T].ToSlice"></a>
-### func \(Mat4x4\[T\]\) [ToSlice](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/matrix4x4.go#L112>)
+### func \(Mat4x4\[T\]\) [ToSlice](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/matrix4x4.go#L113>)
 
 ```go
 func (a Mat4x4[T]) ToSlice() []T
@@ -306,7 +320,7 @@ func (a Mat4x4[T]) ToSlice() []T
 
 
 <a name="Mat4x4[T].Transpose"></a>
-### func \(Mat4x4\[T\]\) [Transpose](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/matrix4x4.go#L166>)
+### func \(Mat4x4\[T\]\) [Transpose](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/matrix4x4.go#L167>)
 
 ```go
 func (a Mat4x4[T]) Transpose() Mat4x4[T]
@@ -314,8 +328,17 @@ func (a Mat4x4[T]) Transpose() Mat4x4[T]
 
 
 
+<a name="Mat4x4[T].Unpack"></a>
+### func \(Mat4x4\[T\]\) [Unpack](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/matrix4x4.go#L204-L209>)
+
+```go
+func (a Mat4x4[T]) Unpack() (m11, m12, m13, m14, m21, m22, m23, m24, m31, m32, m33, m34, m41, m42, m43, m44 T)
+```
+
+
+
 <a name="Mat4x4[T].Write"></a>
-### func \(\*Mat4x4\[T\]\) [Write](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/matrix4x4.go#L102>)
+### func \(\*Mat4x4\[T\]\) [Write](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/matrix4x4.go#L103>)
 
 ```go
 func (a *Mat4x4[T]) Write(row, col int, value T)
@@ -324,7 +347,7 @@ func (a *Mat4x4[T]) Write(row, col int, value T)
 
 
 <a name="Quat"></a>
-## type [Quat](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/quaternion.go#L15-L17>)
+## type [Quat](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/quaternion.go#L16-L18>)
 
 Quat is a unit quaternion on a 4d hypersphere.
 
@@ -339,7 +362,7 @@ type Quat[T math.Number] struct {
 ```
 
 <a name="CastQuat"></a>
-### func [CastQuat](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/quaternion.go#L40>)
+### func [CastQuat](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/quaternion.go#L41>)
 
 ```go
 func CastQuat[B, A math.Number](a Quat[A]) Quat[B]
@@ -348,7 +371,7 @@ func CastQuat[B, A math.Number](a Quat[A]) Quat[B]
 
 
 <a name="InitQuat"></a>
-### func [InitQuat](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/quaternion.go#L36>)
+### func [InitQuat](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/quaternion.go#L37>)
 
 ```go
 func InitQuat[T math.Number](x, y, z, w T) Quat[T]
@@ -357,7 +380,7 @@ func InitQuat[T math.Number](x, y, z, w T) Quat[T]
 
 
 <a name="InitQuatAngleAxis"></a>
-### func [InitQuatAngleAxis](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/quaternion.go#L26>)
+### func [InitQuatAngleAxis](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/quaternion.go#L27>)
 
 ```go
 func InitQuatAngleAxis[T math.Number](angle, x, y, z T) Quat[T]
@@ -368,7 +391,7 @@ InitQuatAngleAxis creates a quaternion from an angle and an axis.
 x y z \- have to be the elements of a unit vector.
 
 <a name="InitQuatIdentity"></a>
-### func [InitQuatIdentity](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/quaternion.go#L19>)
+### func [InitQuatIdentity](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/quaternion.go#L20>)
 
 ```go
 func InitQuatIdentity[T math.Number]() Quat[T]
@@ -377,7 +400,7 @@ func InitQuatIdentity[T math.Number]() Quat[T]
 
 
 <a name="Quat[T].Abs"></a>
-### func \(Quat\[T\]\) [Abs](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/quaternion.go#L189>)
+### func \(Quat\[T\]\) [Abs](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/quaternion.go#L190>)
 
 ```go
 func (q Quat[T]) Abs() Quat[T]
@@ -386,7 +409,7 @@ func (q Quat[T]) Abs() Quat[T]
 
 
 <a name="Quat[T].Add"></a>
-### func \(Quat\[T\]\) [Add](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/quaternion.go#L126>)
+### func \(Quat\[T\]\) [Add](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/quaternion.go#L127>)
 
 ```go
 func (q Quat[T]) Add(other Quat[T]) Quat[T]
@@ -395,7 +418,7 @@ func (q Quat[T]) Add(other Quat[T]) Quat[T]
 
 
 <a name="Quat[T].Ceil"></a>
-### func \(Quat\[T\]\) [Ceil](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/quaternion.go#L203>)
+### func \(Quat\[T\]\) [Ceil](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/quaternion.go#L204>)
 
 ```go
 func (q Quat[T]) Ceil() Quat[T]
@@ -404,7 +427,7 @@ func (q Quat[T]) Ceil() Quat[T]
 
 
 <a name="Quat[T].Conjugate"></a>
-### func \(Quat\[T\]\) [Conjugate](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/quaternion.go#L183>)
+### func \(Quat\[T\]\) [Conjugate](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/quaternion.go#L184>)
 
 ```go
 func (q Quat[T]) Conjugate() Quat[T]
@@ -413,7 +436,7 @@ func (q Quat[T]) Conjugate() Quat[T]
 
 
 <a name="Quat[T].Distance"></a>
-### func \(Quat\[T\]\) [Distance](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/quaternion.go#L152>)
+### func \(Quat\[T\]\) [Distance](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/quaternion.go#L153>)
 
 ```go
 func (q Quat[T]) Distance(other Quat[T]) T
@@ -422,7 +445,7 @@ func (q Quat[T]) Distance(other Quat[T]) T
 
 
 <a name="Quat[T].Divscale"></a>
-### func \(Quat\[T\]\) [Divscale](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/quaternion.go#L88>)
+### func \(Quat\[T\]\) [Divscale](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/quaternion.go#L89>)
 
 ```go
 func (q Quat[T]) Divscale(s T) Quat[T]
@@ -431,7 +454,7 @@ func (q Quat[T]) Divscale(s T) Quat[T]
 
 
 <a name="Quat[T].Dot"></a>
-### func \(Quat\[T\]\) [Dot](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/quaternion.go#L149>)
+### func \(Quat\[T\]\) [Dot](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/quaternion.go#L150>)
 
 ```go
 func (q Quat[T]) Dot(o Quat[T]) T
@@ -440,7 +463,7 @@ func (q Quat[T]) Dot(o Quat[T]) T
 
 
 <a name="Quat[T].Equals"></a>
-### func \(Quat\[T\]\) [Equals](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/quaternion.go#L218>)
+### func \(Quat\[T\]\) [Equals](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/quaternion.go#L219>)
 
 ```go
 func (q Quat[T]) Equals(other Quat[T]) bool
@@ -449,7 +472,7 @@ func (q Quat[T]) Equals(other Quat[T]) bool
 
 
 <a name="Quat[T].Floor"></a>
-### func \(Quat\[T\]\) [Floor](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/quaternion.go#L196>)
+### func \(Quat\[T\]\) [Floor](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/quaternion.go#L197>)
 
 ```go
 func (q Quat[T]) Floor() Quat[T]
@@ -458,7 +481,7 @@ func (q Quat[T]) Floor() Quat[T]
 
 
 <a name="Quat[T].InnerProduct"></a>
-### func \(Quat\[T\]\) [InnerProduct](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/quaternion.go#L162>)
+### func \(Quat\[T\]\) [InnerProduct](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/quaternion.go#L163>)
 
 ```go
 func (q Quat[T]) InnerProduct() T
@@ -467,7 +490,7 @@ func (q Quat[T]) InnerProduct() T
 
 
 <a name="Quat[T].Length"></a>
-### func \(Quat\[T\]\) [Length](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/quaternion.go#L165>)
+### func \(Quat\[T\]\) [Length](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/quaternion.go#L166>)
 
 ```go
 func (q Quat[T]) Length() T
@@ -476,7 +499,7 @@ func (q Quat[T]) Length() T
 
 
 <a name="Quat[T].Manhattan"></a>
-### func \(Quat\[T\]\) [Manhattan](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/quaternion.go#L155>)
+### func \(Quat\[T\]\) [Manhattan](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/quaternion.go#L156>)
 
 ```go
 func (q Quat[T]) Manhattan(other Quat[T]) T
@@ -485,7 +508,7 @@ func (q Quat[T]) Manhattan(other Quat[T]) T
 
 
 <a name="Quat[T].Max"></a>
-### func \(Quat\[T\]\) [Max](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/quaternion.go#L110>)
+### func \(Quat\[T\]\) [Max](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/quaternion.go#L111>)
 
 ```go
 func (q Quat[T]) Max(other Quat[T]) Quat[T]
@@ -494,7 +517,7 @@ func (q Quat[T]) Max(other Quat[T]) Quat[T]
 
 
 <a name="Quat[T].Min"></a>
-### func \(Quat\[T\]\) [Min](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/quaternion.go#L103>)
+### func \(Quat\[T\]\) [Min](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/quaternion.go#L104>)
 
 ```go
 func (q Quat[T]) Min(other Quat[T]) Quat[T]
@@ -503,7 +526,7 @@ func (q Quat[T]) Min(other Quat[T]) Quat[T]
 
 
 <a name="Quat[T].Minmax"></a>
-### func \(Quat\[T\]\) [Minmax](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/quaternion.go#L117>)
+### func \(Quat\[T\]\) [Minmax](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/quaternion.go#L118>)
 
 ```go
 func (q Quat[T]) Minmax(other ...Quat[T]) (min, max Quat[T])
@@ -512,7 +535,7 @@ func (q Quat[T]) Minmax(other ...Quat[T]) (min, max Quat[T])
 
 
 <a name="Quat[T].Mul"></a>
-### func \(Quat\[T\]\) [Mul](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/quaternion.go#L140>)
+### func \(Quat\[T\]\) [Mul](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/quaternion.go#L141>)
 
 ```go
 func (q Quat[T]) Mul(o Quat[T]) Quat[T]
@@ -521,7 +544,7 @@ func (q Quat[T]) Mul(o Quat[T]) Quat[T]
 
 
 <a name="Quat[T].MulVec3"></a>
-### func \(Quat\[T\]\) [MulVec3](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/quaternion.go#L265>)
+### func \(Quat\[T\]\) [MulVec3](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/quaternion.go#L266>)
 
 ```go
 func (q Quat[T]) MulVec3(v Vec3[T]) Vec3[T]
@@ -540,7 +563,7 @@ func (q Quaternion[T]) MulVec(v Vector3) Vector3 {
 ```
 
 <a name="Quat[T].Negate"></a>
-### func \(Quat\[T\]\) [Negate](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/quaternion.go#L176>)
+### func \(Quat\[T\]\) [Negate](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/quaternion.go#L177>)
 
 ```go
 func (q Quat[T]) Negate() Quat[T]
@@ -549,7 +572,7 @@ func (q Quat[T]) Negate() Quat[T]
 
 
 <a name="Quat[T].Normalize"></a>
-### func \(Quat\[T\]\) [Normalize](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/quaternion.go#L158>)
+### func \(Quat\[T\]\) [Normalize](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/quaternion.go#L159>)
 
 ```go
 func (q Quat[T]) Normalize() Quat[T]
@@ -558,7 +581,7 @@ func (q Quat[T]) Normalize() Quat[T]
 
 
 <a name="Quat[T].Offset"></a>
-### func \(Quat\[T\]\) [Offset](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/quaternion.go#L95>)
+### func \(Quat\[T\]\) [Offset](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/quaternion.go#L96>)
 
 ```go
 func (q Quat[T]) Offset(x, y, z, w T) Quat[T]
@@ -567,7 +590,7 @@ func (q Quat[T]) Offset(x, y, z, w T) Quat[T]
 
 
 <a name="Quat[T].Round"></a>
-### func \(Quat\[T\]\) [Round](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/quaternion.go#L210>)
+### func \(Quat\[T\]\) [Round](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/quaternion.go#L211>)
 
 ```go
 func (q Quat[T]) Round() Quat[T]
@@ -576,7 +599,7 @@ func (q Quat[T]) Round() Quat[T]
 
 
 <a name="Quat[T].Scale"></a>
-### func \(Quat\[T\]\) [Scale](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/quaternion.go#L81>)
+### func \(Quat\[T\]\) [Scale](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/quaternion.go#L82>)
 
 ```go
 func (q Quat[T]) Scale(s T) Quat[T]
@@ -585,7 +608,7 @@ func (q Quat[T]) Scale(s T) Quat[T]
 
 
 <a name="Quat[T].Set"></a>
-### func \(Quat\[T\]\) [Set](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/quaternion.go#L65>)
+### func \(Quat\[T\]\) [Set](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/quaternion.go#L66>)
 
 ```go
 func (q Quat[T]) Set(x, y, z, w T) Quat[T]
@@ -594,7 +617,7 @@ func (q Quat[T]) Set(x, y, z, w T) Quat[T]
 
 
 <a name="Quat[T].SetW"></a>
-### func \(Quat\[T\]\) [SetW](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/quaternion.go#L61>)
+### func \(Quat\[T\]\) [SetW](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/quaternion.go#L62>)
 
 ```go
 func (q Quat[T]) SetW(w T) Quat[T]
@@ -603,7 +626,7 @@ func (q Quat[T]) SetW(w T) Quat[T]
 
 
 <a name="Quat[T].SetX"></a>
-### func \(Quat\[T\]\) [SetX](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/quaternion.go#L49>)
+### func \(Quat\[T\]\) [SetX](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/quaternion.go#L50>)
 
 ```go
 func (q Quat[T]) SetX(x T) Quat[T]
@@ -612,7 +635,7 @@ func (q Quat[T]) SetX(x T) Quat[T]
 
 
 <a name="Quat[T].SetY"></a>
-### func \(Quat\[T\]\) [SetY](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/quaternion.go#L53>)
+### func \(Quat\[T\]\) [SetY](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/quaternion.go#L54>)
 
 ```go
 func (q Quat[T]) SetY(y T) Quat[T]
@@ -621,7 +644,7 @@ func (q Quat[T]) SetY(y T) Quat[T]
 
 
 <a name="Quat[T].SetZ"></a>
-### func \(Quat\[T\]\) [SetZ](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/quaternion.go#L57>)
+### func \(Quat\[T\]\) [SetZ](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/quaternion.go#L58>)
 
 ```go
 func (q Quat[T]) SetZ(z T) Quat[T]
@@ -629,8 +652,17 @@ func (q Quat[T]) SetZ(z T) Quat[T]
 
 
 
+<a name="Quat[T].String"></a>
+### func \(Quat\[T\]\) [String](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/quaternion.go#L282>)
+
+```go
+func (v Quat[T]) String() string
+```
+
+
+
 <a name="Quat[T].Sub"></a>
-### func \(Quat\[T\]\) [Sub](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/quaternion.go#L133>)
+### func \(Quat\[T\]\) [Sub](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/quaternion.go#L134>)
 
 ```go
 func (q Quat[T]) Sub(other Quat[T]) Quat[T]
@@ -639,7 +671,7 @@ func (q Quat[T]) Sub(other Quat[T]) Quat[T]
 
 
 <a name="Quat[T].Sum"></a>
-### func \(Quat\[T\]\) [Sum](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/quaternion.go#L172>)
+### func \(Quat\[T\]\) [Sum](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/quaternion.go#L173>)
 
 ```go
 func (q Quat[T]) Sum() T
@@ -648,7 +680,7 @@ func (q Quat[T]) Sum() T
 
 
 <a name="Quat[T].ToArray"></a>
-### func \(Quat\[T\]\) [ToArray](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/quaternion.go#L74>)
+### func \(Quat\[T\]\) [ToArray](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/quaternion.go#L75>)
 
 ```go
 func (q Quat[T]) ToArray() [4]T
@@ -657,7 +689,7 @@ func (q Quat[T]) ToArray() [4]T
 
 
 <a name="Quat[T].ToMatrix"></a>
-### func \(Quat\[T\]\) [ToMatrix](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/quaternion.go#L222>)
+### func \(Quat\[T\]\) [ToMatrix](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/quaternion.go#L223>)
 
 ```go
 func (q Quat[T]) ToMatrix() Mat4x4[T]
@@ -666,7 +698,7 @@ func (q Quat[T]) ToMatrix() Mat4x4[T]
 
 
 <a name="Quat[T].ToSlice"></a>
-### func \(Quat\[T\]\) [ToSlice](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/quaternion.go#L77>)
+### func \(Quat\[T\]\) [ToSlice](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/quaternion.go#L78>)
 
 ```go
 func (q Quat[T]) ToSlice() []T
@@ -675,7 +707,7 @@ func (q Quat[T]) ToSlice() []T
 
 
 <a name="Quat[T].Volume"></a>
-### func \(Quat\[T\]\) [Volume](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/quaternion.go#L169>)
+### func \(Quat\[T\]\) [Volume](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/quaternion.go#L170>)
 
 ```go
 func (q Quat[T]) Volume() T
@@ -684,7 +716,7 @@ func (q Quat[T]) Volume() T
 
 
 <a name="Vec2"></a>
-## type [Vec2](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/vector2.go#L9-L11>)
+## type [Vec2](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/vector2.go#L10-L12>)
 
 
 
@@ -695,7 +727,7 @@ type Vec2[T math.Number] struct {
 ```
 
 <a name="CastVec2"></a>
-### func [CastVec2](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/vector2.go#L28>)
+### func [CastVec2](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/vector2.go#L29>)
 
 ```go
 func CastVec2[B, A math.Number](v Vec2[A]) Vec2[B]
@@ -704,7 +736,7 @@ func CastVec2[B, A math.Number](v Vec2[A]) Vec2[B]
 
 
 <a name="InitVec2"></a>
-### func [InitVec2](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/vector2.go#L13>)
+### func [InitVec2](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/vector2.go#L14>)
 
 ```go
 func InitVec2[T math.Number](x, y T) Vec2[T]
@@ -713,7 +745,7 @@ func InitVec2[T math.Number](x, y T) Vec2[T]
 
 
 <a name="InitVec2FromArray"></a>
-### func [InitVec2FromArray](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/vector2.go#L16>)
+### func [InitVec2FromArray](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/vector2.go#L17>)
 
 ```go
 func InitVec2FromArray[T math.Number](slice [2]T) Vec2[T]
@@ -722,7 +754,7 @@ func InitVec2FromArray[T math.Number](slice [2]T) Vec2[T]
 
 
 <a name="InitVec2FromSlice"></a>
-### func [InitVec2FromSlice](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/vector2.go#L22>)
+### func [InitVec2FromSlice](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/vector2.go#L23>)
 
 ```go
 func InitVec2FromSlice[T math.Number](slice []T) Vec2[T]
@@ -731,7 +763,7 @@ func InitVec2FromSlice[T math.Number](slice []T) Vec2[T]
 
 
 <a name="Vec2[T].Abs"></a>
-### func \(Vec2\[T\]\) [Abs](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/vector2.go#L135>)
+### func \(Vec2\[T\]\) [Abs](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/vector2.go#L136>)
 
 ```go
 func (v Vec2[T]) Abs() Vec2[T]
@@ -740,7 +772,7 @@ func (v Vec2[T]) Abs() Vec2[T]
 
 
 <a name="Vec2[T].Add"></a>
-### func \(Vec2\[T\]\) [Add](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/vector2.go#L89>)
+### func \(Vec2\[T\]\) [Add](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/vector2.go#L90>)
 
 ```go
 func (v Vec2[T]) Add(other Vec2[T]) Vec2[T]
@@ -749,7 +781,7 @@ func (v Vec2[T]) Add(other Vec2[T]) Vec2[T]
 
 
 <a name="Vec2[T].Ceil"></a>
-### func \(Vec2\[T\]\) [Ceil](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/vector2.go#L145>)
+### func \(Vec2\[T\]\) [Ceil](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/vector2.go#L146>)
 
 ```go
 func (v Vec2[T]) Ceil() Vec2[T]
@@ -758,7 +790,7 @@ func (v Vec2[T]) Ceil() Vec2[T]
 
 
 <a name="Vec2[T].Cross"></a>
-### func \(Vec2\[T\]\) [Cross](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/vector2.go#L100>)
+### func \(Vec2\[T\]\) [Cross](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/vector2.go#L101>)
 
 ```go
 func (v Vec2[T]) Cross(other Vec2[T]) T
@@ -767,7 +799,7 @@ func (v Vec2[T]) Cross(other Vec2[T]) T
 
 
 <a name="Vec2[T].Distance"></a>
-### func \(Vec2\[T\]\) [Distance](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/vector2.go#L106>)
+### func \(Vec2\[T\]\) [Distance](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/vector2.go#L107>)
 
 ```go
 func (v Vec2[T]) Distance(other Vec2[T]) T
@@ -776,7 +808,7 @@ func (v Vec2[T]) Distance(other Vec2[T]) T
 
 
 <a name="Vec2[T].Divscale"></a>
-### func \(Vec2\[T\]\) [Divscale](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/vector2.go#L59>)
+### func \(Vec2\[T\]\) [Divscale](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/vector2.go#L60>)
 
 ```go
 func (v Vec2[T]) Divscale(s T) Vec2[T]
@@ -785,7 +817,7 @@ func (v Vec2[T]) Divscale(s T) Vec2[T]
 
 
 <a name="Vec2[T].Dot"></a>
-### func \(Vec2\[T\]\) [Dot](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/vector2.go#L103>)
+### func \(Vec2\[T\]\) [Dot](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/vector2.go#L104>)
 
 ```go
 func (v Vec2[T]) Dot(other Vec2[T]) T
@@ -794,7 +826,7 @@ func (v Vec2[T]) Dot(other Vec2[T]) T
 
 
 <a name="Vec2[T].Equals"></a>
-### func \(Vec2\[T\]\) [Equals](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/vector2.go#L156>)
+### func \(Vec2\[T\]\) [Equals](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/vector2.go#L157>)
 
 ```go
 func (v Vec2[T]) Equals(other Vec2[T]) bool
@@ -803,7 +835,7 @@ func (v Vec2[T]) Equals(other Vec2[T]) bool
 
 
 <a name="Vec2[T].Floor"></a>
-### func \(Vec2\[T\]\) [Floor](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/vector2.go#L140>)
+### func \(Vec2\[T\]\) [Floor](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/vector2.go#L141>)
 
 ```go
 func (v Vec2[T]) Floor() Vec2[T]
@@ -812,7 +844,7 @@ func (v Vec2[T]) Floor() Vec2[T]
 
 
 <a name="Vec2[T].InnerProduct"></a>
-### func \(Vec2\[T\]\) [InnerProduct](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/vector2.go#L116>)
+### func \(Vec2\[T\]\) [InnerProduct](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/vector2.go#L117>)
 
 ```go
 func (v Vec2[T]) InnerProduct() T
@@ -821,7 +853,7 @@ func (v Vec2[T]) InnerProduct() T
 
 
 <a name="Vec2[T].Length"></a>
-### func \(Vec2\[T\]\) [Length](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/vector2.go#L119>)
+### func \(Vec2\[T\]\) [Length](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/vector2.go#L120>)
 
 ```go
 func (v Vec2[T]) Length() T
@@ -830,7 +862,7 @@ func (v Vec2[T]) Length() T
 
 
 <a name="Vec2[T].Manhattan"></a>
-### func \(Vec2\[T\]\) [Manhattan](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/vector2.go#L109>)
+### func \(Vec2\[T\]\) [Manhattan](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/vector2.go#L110>)
 
 ```go
 func (v Vec2[T]) Manhattan(other Vec2[T]) T
@@ -839,7 +871,7 @@ func (v Vec2[T]) Manhattan(other Vec2[T]) T
 
 
 <a name="Vec2[T].Max"></a>
-### func \(Vec2\[T\]\) [Max](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/vector2.go#L75>)
+### func \(Vec2\[T\]\) [Max](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/vector2.go#L76>)
 
 ```go
 func (v Vec2[T]) Max(other Vec2[T]) Vec2[T]
@@ -848,7 +880,7 @@ func (v Vec2[T]) Max(other Vec2[T]) Vec2[T]
 
 
 <a name="Vec2[T].Min"></a>
-### func \(Vec2\[T\]\) [Min](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/vector2.go#L70>)
+### func \(Vec2\[T\]\) [Min](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/vector2.go#L71>)
 
 ```go
 func (v Vec2[T]) Min(other Vec2[T]) Vec2[T]
@@ -857,7 +889,7 @@ func (v Vec2[T]) Min(other Vec2[T]) Vec2[T]
 
 
 <a name="Vec2[T].Minmax"></a>
-### func \(Vec2\[T\]\) [Minmax](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/vector2.go#L80>)
+### func \(Vec2\[T\]\) [Minmax](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/vector2.go#L81>)
 
 ```go
 func (v Vec2[T]) Minmax(other ...Vec2[T]) (min, max Vec2[T])
@@ -866,7 +898,7 @@ func (v Vec2[T]) Minmax(other ...Vec2[T]) (min, max Vec2[T])
 
 
 <a name="Vec2[T].Negate"></a>
-### func \(Vec2\[T\]\) [Negate](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/vector2.go#L130>)
+### func \(Vec2\[T\]\) [Negate](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/vector2.go#L131>)
 
 ```go
 func (v Vec2[T]) Negate() Vec2[T]
@@ -875,7 +907,7 @@ func (v Vec2[T]) Negate() Vec2[T]
 
 
 <a name="Vec2[T].Normalize"></a>
-### func \(Vec2\[T\]\) [Normalize](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/vector2.go#L112>)
+### func \(Vec2\[T\]\) [Normalize](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/vector2.go#L113>)
 
 ```go
 func (v Vec2[T]) Normalize() Vec2[T]
@@ -884,7 +916,7 @@ func (v Vec2[T]) Normalize() Vec2[T]
 
 
 <a name="Vec2[T].Offset"></a>
-### func \(Vec2\[T\]\) [Offset](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/vector2.go#L64>)
+### func \(Vec2\[T\]\) [Offset](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/vector2.go#L65>)
 
 ```go
 func (v Vec2[T]) Offset(x, y, z T) Vec2[T]
@@ -893,7 +925,7 @@ func (v Vec2[T]) Offset(x, y, z T) Vec2[T]
 
 
 <a name="Vec2[T].Round"></a>
-### func \(Vec2\[T\]\) [Round](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/vector2.go#L150>)
+### func \(Vec2\[T\]\) [Round](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/vector2.go#L151>)
 
 ```go
 func (v Vec2[T]) Round() Vec2[T]
@@ -902,7 +934,7 @@ func (v Vec2[T]) Round() Vec2[T]
 
 
 <a name="Vec2[T].Scale"></a>
-### func \(Vec2\[T\]\) [Scale](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/vector2.go#L54>)
+### func \(Vec2\[T\]\) [Scale](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/vector2.go#L55>)
 
 ```go
 func (v Vec2[T]) Scale(s T) Vec2[T]
@@ -911,7 +943,7 @@ func (v Vec2[T]) Scale(s T) Vec2[T]
 
 
 <a name="Vec2[T].Set"></a>
-### func \(Vec2\[T\]\) [Set](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/vector2.go#L40>)
+### func \(Vec2\[T\]\) [Set](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/vector2.go#L41>)
 
 ```go
 func (v Vec2[T]) Set(x, y T) Vec2[T]
@@ -920,7 +952,7 @@ func (v Vec2[T]) Set(x, y T) Vec2[T]
 
 
 <a name="Vec2[T].SetX"></a>
-### func \(Vec2\[T\]\) [SetX](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/vector2.go#L32>)
+### func \(Vec2\[T\]\) [SetX](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/vector2.go#L33>)
 
 ```go
 func (v Vec2[T]) SetX(x T) Vec2[T]
@@ -929,7 +961,7 @@ func (v Vec2[T]) SetX(x T) Vec2[T]
 
 
 <a name="Vec2[T].SetY"></a>
-### func \(Vec2\[T\]\) [SetY](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/vector2.go#L36>)
+### func \(Vec2\[T\]\) [SetY](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/vector2.go#L37>)
 
 ```go
 func (v Vec2[T]) SetY(y T) Vec2[T]
@@ -937,8 +969,17 @@ func (v Vec2[T]) SetY(y T) Vec2[T]
 
 
 
+<a name="Vec2[T].String"></a>
+### func \(Vec2\[T\]\) [String](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/vector2.go#L161>)
+
+```go
+func (v Vec2[T]) String() string
+```
+
+
+
 <a name="Vec2[T].Sub"></a>
-### func \(Vec2\[T\]\) [Sub](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/vector2.go#L94>)
+### func \(Vec2\[T\]\) [Sub](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/vector2.go#L95>)
 
 ```go
 func (v Vec2[T]) Sub(other Vec2[T]) Vec2[T]
@@ -947,7 +988,7 @@ func (v Vec2[T]) Sub(other Vec2[T]) Vec2[T]
 
 
 <a name="Vec2[T].Sum"></a>
-### func \(Vec2\[T\]\) [Sum](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/vector2.go#L126>)
+### func \(Vec2\[T\]\) [Sum](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/vector2.go#L127>)
 
 ```go
 func (v Vec2[T]) Sum() T
@@ -956,7 +997,7 @@ func (v Vec2[T]) Sum() T
 
 
 <a name="Vec2[T].ToArray"></a>
-### func \(Vec2\[T\]\) [ToArray](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/vector2.go#L47>)
+### func \(Vec2\[T\]\) [ToArray](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/vector2.go#L48>)
 
 ```go
 func (v Vec2[T]) ToArray() [2]T
@@ -965,7 +1006,7 @@ func (v Vec2[T]) ToArray() [2]T
 
 
 <a name="Vec2[T].ToSlice"></a>
-### func \(Vec2\[T\]\) [ToSlice](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/vector2.go#L50>)
+### func \(Vec2\[T\]\) [ToSlice](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/vector2.go#L51>)
 
 ```go
 func (v Vec2[T]) ToSlice() []T
@@ -974,7 +1015,7 @@ func (v Vec2[T]) ToSlice() []T
 
 
 <a name="Vec2[T].Volume"></a>
-### func \(Vec2\[T\]\) [Volume](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/vector2.go#L123>)
+### func \(Vec2\[T\]\) [Volume](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/vector2.go#L124>)
 
 ```go
 func (v Vec2[T]) Volume() T
@@ -983,7 +1024,7 @@ func (v Vec2[T]) Volume() T
 
 
 <a name="Vec3"></a>
-## type [Vec3](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/vector3.go#L9-L11>)
+## type [Vec3](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/vector3.go#L10-L12>)
 
 
 
@@ -994,7 +1035,7 @@ type Vec3[T math.Number] struct {
 ```
 
 <a name="CastVec3"></a>
-### func [CastVec3](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/vector3.go#L30>)
+### func [CastVec3](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/vector3.go#L31>)
 
 ```go
 func CastVec3[B, A math.Number](v Vec3[A]) Vec3[B]
@@ -1003,7 +1044,7 @@ func CastVec3[B, A math.Number](v Vec3[A]) Vec3[B]
 
 
 <a name="InitVec3"></a>
-### func [InitVec3](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/vector3.go#L13>)
+### func [InitVec3](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/vector3.go#L14>)
 
 ```go
 func InitVec3[T math.Number](x, y, z T) Vec3[T]
@@ -1012,7 +1053,7 @@ func InitVec3[T math.Number](x, y, z T) Vec3[T]
 
 
 <a name="InitVec3FromArray"></a>
-### func [InitVec3FromArray](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/vector3.go#L16>)
+### func [InitVec3FromArray](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/vector3.go#L17>)
 
 ```go
 func InitVec3FromArray[T math.Number](slice [3]T) Vec3[T]
@@ -1021,7 +1062,7 @@ func InitVec3FromArray[T math.Number](slice [3]T) Vec3[T]
 
 
 <a name="InitVec3FromSlice"></a>
-### func [InitVec3FromSlice](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/vector3.go#L23>)
+### func [InitVec3FromSlice](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/vector3.go#L24>)
 
 ```go
 func InitVec3FromSlice[T math.Number](slice []T) Vec3[T]
@@ -1030,7 +1071,7 @@ func InitVec3FromSlice[T math.Number](slice []T) Vec3[T]
 
 
 <a name="Vec3[T].Abs"></a>
-### func \(Vec3\[T\]\) [Abs](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/vector3.go#L154>)
+### func \(Vec3\[T\]\) [Abs](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/vector3.go#L155>)
 
 ```go
 func (v Vec3[T]) Abs() Vec3[T]
@@ -1039,7 +1080,7 @@ func (v Vec3[T]) Abs() Vec3[T]
 
 
 <a name="Vec3[T].Add"></a>
-### func \(Vec3\[T\]\) [Add](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/vector3.go#L101>)
+### func \(Vec3\[T\]\) [Add](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/vector3.go#L102>)
 
 ```go
 func (v Vec3[T]) Add(other Vec3[T]) Vec3[T]
@@ -1048,7 +1089,7 @@ func (v Vec3[T]) Add(other Vec3[T]) Vec3[T]
 
 
 <a name="Vec3[T].Ceil"></a>
-### func \(Vec3\[T\]\) [Ceil](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/vector3.go#L166>)
+### func \(Vec3\[T\]\) [Ceil](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/vector3.go#L167>)
 
 ```go
 func (v Vec3[T]) Ceil() Vec3[T]
@@ -1057,7 +1098,7 @@ func (v Vec3[T]) Ceil() Vec3[T]
 
 
 <a name="Vec3[T].Cross"></a>
-### func \(Vec3\[T\]\) [Cross](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/vector3.go#L114>)
+### func \(Vec3\[T\]\) [Cross](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/vector3.go#L115>)
 
 ```go
 func (v Vec3[T]) Cross(other Vec3[T]) Vec3[T]
@@ -1066,7 +1107,7 @@ func (v Vec3[T]) Cross(other Vec3[T]) Vec3[T]
 
 
 <a name="Vec3[T].Distance"></a>
-### func \(Vec3\[T\]\) [Distance](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/vector3.go#L124>)
+### func \(Vec3\[T\]\) [Distance](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/vector3.go#L125>)
 
 ```go
 func (v Vec3[T]) Distance(other Vec3[T]) T
@@ -1075,7 +1116,7 @@ func (v Vec3[T]) Distance(other Vec3[T]) T
 
 
 <a name="Vec3[T].Divscale"></a>
-### func \(Vec3\[T\]\) [Divscale](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/vector3.go#L67>)
+### func \(Vec3\[T\]\) [Divscale](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/vector3.go#L68>)
 
 ```go
 func (v Vec3[T]) Divscale(s T) Vec3[T]
@@ -1084,7 +1125,7 @@ func (v Vec3[T]) Divscale(s T) Vec3[T]
 
 
 <a name="Vec3[T].Dot"></a>
-### func \(Vec3\[T\]\) [Dot](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/vector3.go#L121>)
+### func \(Vec3\[T\]\) [Dot](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/vector3.go#L122>)
 
 ```go
 func (v Vec3[T]) Dot(other Vec3[T]) T
@@ -1093,7 +1134,7 @@ func (v Vec3[T]) Dot(other Vec3[T]) T
 
 
 <a name="Vec3[T].Equals"></a>
-### func \(Vec3\[T\]\) [Equals](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/vector3.go#L179>)
+### func \(Vec3\[T\]\) [Equals](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/vector3.go#L180>)
 
 ```go
 func (v Vec3[T]) Equals(other Vec3[T]) bool
@@ -1102,7 +1143,7 @@ func (v Vec3[T]) Equals(other Vec3[T]) bool
 
 
 <a name="Vec3[T].Floor"></a>
-### func \(Vec3\[T\]\) [Floor](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/vector3.go#L160>)
+### func \(Vec3\[T\]\) [Floor](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/vector3.go#L161>)
 
 ```go
 func (v Vec3[T]) Floor() Vec3[T]
@@ -1111,7 +1152,7 @@ func (v Vec3[T]) Floor() Vec3[T]
 
 
 <a name="Vec3[T].InnerProduct"></a>
-### func \(Vec3\[T\]\) [InnerProduct](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/vector3.go#L134>)
+### func \(Vec3\[T\]\) [InnerProduct](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/vector3.go#L135>)
 
 ```go
 func (v Vec3[T]) InnerProduct() T
@@ -1120,7 +1161,7 @@ func (v Vec3[T]) InnerProduct() T
 
 
 <a name="Vec3[T].Length"></a>
-### func \(Vec3\[T\]\) [Length](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/vector3.go#L137>)
+### func \(Vec3\[T\]\) [Length](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/vector3.go#L138>)
 
 ```go
 func (v Vec3[T]) Length() T
@@ -1129,7 +1170,7 @@ func (v Vec3[T]) Length() T
 
 
 <a name="Vec3[T].Manhattan"></a>
-### func \(Vec3\[T\]\) [Manhattan](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/vector3.go#L127>)
+### func \(Vec3\[T\]\) [Manhattan](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/vector3.go#L128>)
 
 ```go
 func (v Vec3[T]) Manhattan(other Vec3[T]) T
@@ -1138,7 +1179,7 @@ func (v Vec3[T]) Manhattan(other Vec3[T]) T
 
 
 <a name="Vec3[T].Max"></a>
-### func \(Vec3\[T\]\) [Max](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/vector3.go#L86>)
+### func \(Vec3\[T\]\) [Max](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/vector3.go#L87>)
 
 ```go
 func (v Vec3[T]) Max(other Vec3[T]) Vec3[T]
@@ -1147,7 +1188,7 @@ func (v Vec3[T]) Max(other Vec3[T]) Vec3[T]
 
 
 <a name="Vec3[T].Min"></a>
-### func \(Vec3\[T\]\) [Min](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/vector3.go#L80>)
+### func \(Vec3\[T\]\) [Min](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/vector3.go#L81>)
 
 ```go
 func (v Vec3[T]) Min(other Vec3[T]) Vec3[T]
@@ -1156,7 +1197,7 @@ func (v Vec3[T]) Min(other Vec3[T]) Vec3[T]
 
 
 <a name="Vec3[T].Minmax"></a>
-### func \(Vec3\[T\]\) [Minmax](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/vector3.go#L92>)
+### func \(Vec3\[T\]\) [Minmax](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/vector3.go#L93>)
 
 ```go
 func (v Vec3[T]) Minmax(other ...Vec3[T]) (min, max Vec3[T])
@@ -1165,7 +1206,7 @@ func (v Vec3[T]) Minmax(other ...Vec3[T]) (min, max Vec3[T])
 
 
 <a name="Vec3[T].Negate"></a>
-### func \(Vec3\[T\]\) [Negate](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/vector3.go#L148>)
+### func \(Vec3\[T\]\) [Negate](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/vector3.go#L149>)
 
 ```go
 func (v Vec3[T]) Negate() Vec3[T]
@@ -1174,7 +1215,7 @@ func (v Vec3[T]) Negate() Vec3[T]
 
 
 <a name="Vec3[T].Normalize"></a>
-### func \(Vec3\[T\]\) [Normalize](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/vector3.go#L130>)
+### func \(Vec3\[T\]\) [Normalize](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/vector3.go#L131>)
 
 ```go
 func (v Vec3[T]) Normalize() Vec3[T]
@@ -1183,7 +1224,7 @@ func (v Vec3[T]) Normalize() Vec3[T]
 
 
 <a name="Vec3[T].Offset"></a>
-### func \(Vec3\[T\]\) [Offset](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/vector3.go#L73>)
+### func \(Vec3\[T\]\) [Offset](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/vector3.go#L74>)
 
 ```go
 func (v Vec3[T]) Offset(x, y, z T) Vec3[T]
@@ -1192,7 +1233,7 @@ func (v Vec3[T]) Offset(x, y, z T) Vec3[T]
 
 
 <a name="Vec3[T].Round"></a>
-### func \(Vec3\[T\]\) [Round](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/vector3.go#L172>)
+### func \(Vec3\[T\]\) [Round](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/vector3.go#L173>)
 
 ```go
 func (v Vec3[T]) Round() Vec3[T]
@@ -1201,7 +1242,7 @@ func (v Vec3[T]) Round() Vec3[T]
 
 
 <a name="Vec3[T].Scale"></a>
-### func \(Vec3\[T\]\) [Scale](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/vector3.go#L61>)
+### func \(Vec3\[T\]\) [Scale](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/vector3.go#L62>)
 
 ```go
 func (v Vec3[T]) Scale(s T) Vec3[T]
@@ -1210,7 +1251,7 @@ func (v Vec3[T]) Scale(s T) Vec3[T]
 
 
 <a name="Vec3[T].Set"></a>
-### func \(Vec3\[T\]\) [Set](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/vector3.go#L46>)
+### func \(Vec3\[T\]\) [Set](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/vector3.go#L47>)
 
 ```go
 func (v Vec3[T]) Set(x, y, z T) Vec3[T]
@@ -1219,7 +1260,7 @@ func (v Vec3[T]) Set(x, y, z T) Vec3[T]
 
 
 <a name="Vec3[T].SetX"></a>
-### func \(Vec3\[T\]\) [SetX](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/vector3.go#L34>)
+### func \(Vec3\[T\]\) [SetX](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/vector3.go#L35>)
 
 ```go
 func (v Vec3[T]) SetX(x T) Vec3[T]
@@ -1228,7 +1269,7 @@ func (v Vec3[T]) SetX(x T) Vec3[T]
 
 
 <a name="Vec3[T].SetY"></a>
-### func \(Vec3\[T\]\) [SetY](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/vector3.go#L38>)
+### func \(Vec3\[T\]\) [SetY](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/vector3.go#L39>)
 
 ```go
 func (v Vec3[T]) SetY(y T) Vec3[T]
@@ -1237,7 +1278,7 @@ func (v Vec3[T]) SetY(y T) Vec3[T]
 
 
 <a name="Vec3[T].SetZ"></a>
-### func \(Vec3\[T\]\) [SetZ](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/vector3.go#L42>)
+### func \(Vec3\[T\]\) [SetZ](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/vector3.go#L43>)
 
 ```go
 func (v Vec3[T]) SetZ(z T) Vec3[T]
@@ -1245,8 +1286,17 @@ func (v Vec3[T]) SetZ(z T) Vec3[T]
 
 
 
+<a name="Vec3[T].String"></a>
+### func \(Vec3\[T\]\) [String](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/vector3.go#L184>)
+
+```go
+func (v Vec3[T]) String() string
+```
+
+
+
 <a name="Vec3[T].Sub"></a>
-### func \(Vec3\[T\]\) [Sub](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/vector3.go#L107>)
+### func \(Vec3\[T\]\) [Sub](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/vector3.go#L108>)
 
 ```go
 func (v Vec3[T]) Sub(other Vec3[T]) Vec3[T]
@@ -1255,7 +1305,7 @@ func (v Vec3[T]) Sub(other Vec3[T]) Vec3[T]
 
 
 <a name="Vec3[T].Sum"></a>
-### func \(Vec3\[T\]\) [Sum](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/vector3.go#L144>)
+### func \(Vec3\[T\]\) [Sum](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/vector3.go#L145>)
 
 ```go
 func (v Vec3[T]) Sum() T
@@ -1264,7 +1314,7 @@ func (v Vec3[T]) Sum() T
 
 
 <a name="Vec3[T].ToArray"></a>
-### func \(Vec3\[T\]\) [ToArray](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/vector3.go#L54>)
+### func \(Vec3\[T\]\) [ToArray](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/vector3.go#L55>)
 
 ```go
 func (v Vec3[T]) ToArray() [3]T
@@ -1273,7 +1323,7 @@ func (v Vec3[T]) ToArray() [3]T
 
 
 <a name="Vec3[T].ToSlice"></a>
-### func \(Vec3\[T\]\) [ToSlice](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/vector3.go#L57>)
+### func \(Vec3\[T\]\) [ToSlice](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/vector3.go#L58>)
 
 ```go
 func (v Vec3[T]) ToSlice() []T
@@ -1282,7 +1332,7 @@ func (v Vec3[T]) ToSlice() []T
 
 
 <a name="Vec3[T].Volume"></a>
-### func \(Vec3\[T\]\) [Volume](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/vector3.go#L141>)
+### func \(Vec3\[T\]\) [Volume](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/vector/vector3.go#L142>)
 
 ```go
 func (v Vec3[T]) Volume() T

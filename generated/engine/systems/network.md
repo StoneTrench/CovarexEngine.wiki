@@ -41,7 +41,7 @@ const TOO_OLD_TIMEOUT = 30 * time.Second
 ```
 
 <a name="HandleIncomingData"></a>
-## func [HandleIncomingData](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/systems/network/networking.go#L28>)
+## func [HandleIncomingData](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/systems/network/networking.go#L26>)
 
 ```go
 func HandleIncomingData(t *protocol.ReliableTransmitter, e *EventSource[NetworkEvent])
@@ -50,7 +50,7 @@ func HandleIncomingData(t *protocol.ReliableTransmitter, e *EventSource[NetworkE
 
 
 <a name="Client"></a>
-## type [Client](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/systems/network/client.go#L16-L25>)
+## type [Client](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/systems/network/client.go#L15-L24>)
 
 
 
@@ -58,13 +58,13 @@ func HandleIncomingData(t *protocol.ReliableTransmitter, e *EventSource[NetworkE
 type Client struct {
     Transmitter *protocol.ReliableTransmitter
 
-    PacketSource *EventSource[NetworkEvent]
+    PacketSource EventSource[NetworkEvent]
     // contains filtered or unexported fields
 }
 ```
 
 <a name="StartClient"></a>
-### func [StartClient](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/systems/network/client.go#L27>)
+### func [StartClient](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/systems/network/client.go#L26>)
 
 ```go
 func StartClient(ctx context.Context, address string) (*Client, error)
@@ -73,7 +73,7 @@ func StartClient(ctx context.Context, address string) (*Client, error)
 
 
 <a name="Client.Close"></a>
-### func \(\*Client\) [Close](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/systems/network/client.go#L138>)
+### func \(\*Client\) [Close](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/systems/network/client.go#L136>)
 
 ```go
 func (s *Client) Close()
@@ -82,7 +82,7 @@ func (s *Client) Close()
 
 
 <a name="EventId"></a>
-## type [EventId](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/systems/network/networking.go#L11>)
+## type [EventId](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/systems/network/networking.go#L9>)
 
 
 
@@ -105,11 +105,11 @@ const (
 
 
 ```go
-type EventSource[T any] = events.SignalSource[T]
+type EventSource[T any] = events.Signal[T]
 ```
 
 <a name="NetworkEvent"></a>
-## type [NetworkEvent](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/systems/network/networking.go#L18-L22>)
+## type [NetworkEvent](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/systems/network/networking.go#L16-L20>)
 
 
 
@@ -122,7 +122,7 @@ type NetworkEvent struct {
 ```
 
 <a name="PeerClient"></a>
-## type [PeerClient](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/systems/network/server.go#L212-L214>)
+## type [PeerClient](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/systems/network/server.go#L208-L210>)
 
 
 
@@ -139,7 +139,7 @@ type PeerClient struct {
 
 ```go
 type Server struct {
-    PacketSource *EventSource[NetworkEvent]
+    PacketSource EventSource[NetworkEvent]
     // contains filtered or unexported fields
 }
 ```
@@ -154,7 +154,7 @@ func StartServer(ctx context.Context, port uint16) (*Server, error)
 
 
 <a name="Server.Close"></a>
-### func \(\*Server\) [Close](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/systems/network/server.go#L58>)
+### func \(\*Server\) [Close](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/systems/network/server.go#L57>)
 
 ```go
 func (s *Server) Close()

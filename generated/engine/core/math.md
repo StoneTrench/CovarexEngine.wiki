@@ -20,7 +20,7 @@ func Abs[T Number](x T) T
 
 
 <a name="Number"></a>
-## type [Number](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/main.go#L5-L7>)
+## type [Number](<https://github.com/StoneTrench/CovarexEngine/blob/master/engine/core/math/main.go#L3-L7>)
 
 
 
